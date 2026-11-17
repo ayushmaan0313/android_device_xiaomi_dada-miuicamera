@@ -1,8 +1,30 @@
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioSourceTrackingImpl.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioSourceTrackingImpl.smali
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:13:53 +0000
+Subject: [PATCH 16/28] MiuiCamera: Add Cinematic audio runtime 9
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0018-Add-Cinematic-audio-runtime-9.patch) to the HyperOS 4 MiuiCamera.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ ...OzoAudioImpl$AudioSourceTrackingImpl.smali | 659 ++++++++++++++
+ .../OzoAudioImpl$AudioWindscreenImpl.smali    |  78 ++
+ .../lib/OzoAudioImpl$AudioZoomImpl.smali      | 376 ++++++++
+ .../lib/OzoAudioImpl$DataValidator.smali      | 832 ++++++++++++++++++
+ .../OzoAudioImpl$OzoAudioEventParams.smali    |  43 +
+ 5 files changed, 1988 insertions(+)
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioSourceTrackingImpl.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioWindscreenImpl.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioZoomImpl.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$DataValidator.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$OzoAudioEventParams.smali
+
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioSourceTrackingImpl.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioSourceTrackingImpl.smali
 new file mode 100644
-index 0000000..f439142
+index 0000000..0d09e8f
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioSourceTrackingImpl.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioSourceTrackingImpl.smali
 @@ -0,0 +1,659 @@
 +.class Lcom/android/ozoaudio/lib/OzoAudioImpl$AudioSourceTrackingImpl;
 +.super Ljava/lang/Object;
@@ -663,11 +685,11 @@ index 0000000..f439142
 +
 +    return v0
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioWindscreenImpl.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioWindscreenImpl.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioWindscreenImpl.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioWindscreenImpl.smali
 new file mode 100644
-index 0000000..0949ad7
+index 0000000..56b91f2
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioWindscreenImpl.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioWindscreenImpl.smali
 @@ -0,0 +1,78 @@
 +.class Lcom/android/ozoaudio/lib/OzoAudioImpl$AudioWindscreenImpl;
 +.super Ljava/lang/Object;
@@ -747,11 +769,11 @@ index 0000000..0949ad7
 +
 +    return v0
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioZoomImpl.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioZoomImpl.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioZoomImpl.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioZoomImpl.smali
 new file mode 100644
-index 0000000..f5f859d
+index 0000000..c8abfbf
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioZoomImpl.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioZoomImpl.smali
 @@ -0,0 +1,376 @@
 +.class Lcom/android/ozoaudio/lib/OzoAudioImpl$AudioZoomImpl;
 +.super Ljava/lang/Object;
@@ -1129,11 +1151,11 @@ index 0000000..f5f859d
 +
 +    return v1
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$DataValidator.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$DataValidator.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$DataValidator.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$DataValidator.smali
 new file mode 100644
-index 0000000..f1eb1f4
+index 0000000..e58dedd
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$DataValidator.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$DataValidator.smali
 @@ -0,0 +1,832 @@
 +.class final Lcom/android/ozoaudio/lib/OzoAudioImpl$DataValidator;
 +.super Ljava/lang/Object;
@@ -1967,11 +1989,11 @@ index 0000000..f1eb1f4
 +
 +    return v0
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$OzoAudioEventParams.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$OzoAudioEventParams.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$OzoAudioEventParams.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$OzoAudioEventParams.smali
 new file mode 100644
-index 0000000..b642d41
+index 0000000..b155980
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$OzoAudioEventParams.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$OzoAudioEventParams.smali
 @@ -0,0 +1,43 @@
 +.class final Lcom/android/ozoaudio/lib/OzoAudioImpl$OzoAudioEventParams;
 +.super Ljava/lang/Object;
@@ -2016,4 +2038,3 @@ index 0000000..b642d41
 +
 +    return-void
 +.end method
-

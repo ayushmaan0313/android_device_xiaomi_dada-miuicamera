@@ -1,8 +1,30 @@
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudio$Permissions.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$Permissions.smali
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:13:53 +0000
+Subject: [PATCH 14/28] MiuiCamera: Add Cinematic audio runtime 7
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0016-Add-Cinematic-audio-runtime-7.patch) to the HyperOS 4 MiuiCamera.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../ozoaudio/lib/OzoAudio$Permissions.smali   | 94 +++++++++++++++++++
+ .../lib/OzoAudio$RequestDataParams.smali      | 39 ++++++++
+ .../ozoaudio/lib/OzoAudio$TrackerSource.smali | 94 +++++++++++++++++++
+ .../ozoaudio/lib/OzoAudio$TuneListener.smali  | 46 +++++++++
+ .../ozoaudio/lib/OzoAudio$VisualData.smali    | 52 ++++++++++
+ 5 files changed, 325 insertions(+)
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudio$Permissions.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudio$RequestDataParams.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudio$TrackerSource.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudio$TuneListener.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudio$VisualData.smali
+
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudio$Permissions.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$Permissions.smali
 new file mode 100644
-index 0000000..74196f2
+index 0000000..fbad0bf
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$Permissions.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$Permissions.smali
 @@ -0,0 +1,94 @@
 +.class public Lcom/android/ozoaudio/lib/OzoAudio$Permissions;
 +.super Ljava/lang/Object;
@@ -98,11 +120,11 @@ index 0000000..74196f2
 +    .line 807
 +    return-void
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudio$RequestDataParams.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$RequestDataParams.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudio$RequestDataParams.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$RequestDataParams.smali
 new file mode 100644
-index 0000000..61cb57b
+index 0000000..7806bff
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$RequestDataParams.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$RequestDataParams.smali
 @@ -0,0 +1,39 @@
 +.class public final Lcom/android/ozoaudio/lib/OzoAudio$RequestDataParams;
 +.super Ljava/lang/Object;
@@ -143,11 +165,11 @@ index 0000000..61cb57b
 +
 +    return-void
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudio$TrackerSource.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$TrackerSource.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudio$TrackerSource.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$TrackerSource.smali
 new file mode 100644
-index 0000000..e697f63
+index 0000000..c067f08
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$TrackerSource.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$TrackerSource.smali
 @@ -0,0 +1,94 @@
 +.class public Lcom/android/ozoaudio/lib/OzoAudio$TrackerSource;
 +.super Ljava/lang/Object;
@@ -243,11 +265,11 @@ index 0000000..e697f63
 +    .line 236
 +    return-void
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudio$TuneListener.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$TuneListener.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudio$TuneListener.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$TuneListener.smali
 new file mode 100644
-index 0000000..0753cf4
+index 0000000..a2cb235
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$TuneListener.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$TuneListener.smali
 @@ -0,0 +1,46 @@
 +.class public interface abstract Lcom/android/ozoaudio/lib/OzoAudio$TuneListener;
 +.super Ljava/lang/Object;
@@ -295,11 +317,11 @@ index 0000000..0753cf4
 +    .line 377
 +    return-void
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudio$VisualData.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$VisualData.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudio$VisualData.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$VisualData.smali
 new file mode 100644
-index 0000000..89c6808
+index 0000000..99c8dc0
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudio$VisualData.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudio$VisualData.smali
 @@ -0,0 +1,52 @@
 +.class public Lcom/android/ozoaudio/lib/OzoAudio$VisualData;
 +.super Ljava/lang/Object;
@@ -353,4 +375,3 @@ index 0000000..89c6808
 +    .line 300
 +    return-void
 +.end method
-

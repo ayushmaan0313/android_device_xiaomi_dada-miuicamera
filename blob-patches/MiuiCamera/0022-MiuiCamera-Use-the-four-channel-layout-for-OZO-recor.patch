@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:17:35 +0000
+Subject: [PATCH 26/28] MiuiCamera: Use the four channel layout for OZO
+ recording
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0024-Use-four-channel-layout-for-OZO-recording.patch) to the HyperOS 4 MiuiCamera, where the
+patched classes are G3/j, Jr/e and Jr/A.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ smali_classes10/Jr/A.smali | 13 +++++++++++++
+ smali_classes10/Jr/e.smali |  7 +++++++
+ 2 files changed, 20 insertions(+)
+
+diff --git a/smali_classes10/Jr/A.smali b/smali_classes10/Jr/A.smali
+index 1dea9fe..fd13b71 100644
+--- a/smali_classes10/Jr/A.smali
++++ b/smali_classes10/Jr/A.smali
+@@ -226,6 +226,19 @@
+     goto :goto_0
+ 
+     :cond_0
++    const/4 v0, 0x1
++
++    aget v0, p0, v0
++
++    const/4 v1, 0x2
++
++    if-ne v0, v1, :cond_2
++
++    const p0, 0x60000c
++
++    return p0
++
++    :cond_2
+     const/4 v0, 0x2
+ 
+     aget p0, p0, v0
+diff --git a/smali_classes10/Jr/e.smali b/smali_classes10/Jr/e.smali
+index 9adb735..0057f74 100644
+--- a/smali_classes10/Jr/e.smali
++++ b/smali_classes10/Jr/e.smali
+@@ -343,6 +343,13 @@
+     move-result v7
+ 
+     if-eqz v7, :cond_8
++    const/4 v7, 0x1
++
++    aget v7, v0, v7
++
++    const/4 v8, 0x2
++
++    if-eq v7, v8, :cond_8
+ 
+     const/4 v7, 0x3
+ 

@@ -1,8 +1,30 @@
-diff --git a/smali_classes8/android/media/AudioParaManger$EventListener.smali b/smali_classes8/android/media/AudioParaManger$EventListener.smali
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:13:53 +0000
+Subject: [PATCH 08/28] MiuiCamera: Add Cinematic audio runtime 1
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0010-Add-Cinematic-audio-runtime-1.patch) to the HyperOS 4 MiuiCamera.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../media/AudioParaManger$EventListener.smali |   28 +
+ .../media/AudioParaManger$TuneListener.smali  |   25 +
+ .../android/media/AudioParaManger.smali       | 1656 +++++++++++++++++
+ smali_classes11/android/media/MQSUtils.smali  |  772 ++++++++
+ .../audiozoomfx/AudioVendorManager.smali      |   59 +
+ 5 files changed, 2540 insertions(+)
+ create mode 100644 smali_classes11/android/media/AudioParaManger$EventListener.smali
+ create mode 100644 smali_classes11/android/media/AudioParaManger$TuneListener.smali
+ create mode 100644 smali_classes11/android/media/AudioParaManger.smali
+ create mode 100644 smali_classes11/android/media/MQSUtils.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/AudioVendorManager.smali
+
+diff --git a/smali_classes11/android/media/AudioParaManger$EventListener.smali b/smali_classes11/android/media/AudioParaManger$EventListener.smali
 new file mode 100644
 index 0000000..3faa78d
 --- /dev/null
-+++ b/smali_classes8/android/media/AudioParaManger$EventListener.smali
++++ b/smali_classes11/android/media/AudioParaManger$EventListener.smali
 @@ -0,0 +1,28 @@
 +.class public interface abstract Landroid/media/AudioParaManger$EventListener;
 +.super Ljava/lang/Object;
@@ -32,11 +54,11 @@ index 0000000..3faa78d
 +
 +.method public abstract onMicBlocking(II)V
 +.end method
-diff --git a/smali_classes8/android/media/AudioParaManger$TuneListener.smali b/smali_classes8/android/media/AudioParaManger$TuneListener.smali
+diff --git a/smali_classes11/android/media/AudioParaManger$TuneListener.smali b/smali_classes11/android/media/AudioParaManger$TuneListener.smali
 new file mode 100644
 index 0000000..7123cf4
 --- /dev/null
-+++ b/smali_classes8/android/media/AudioParaManger$TuneListener.smali
++++ b/smali_classes11/android/media/AudioParaManger$TuneListener.smali
 @@ -0,0 +1,25 @@
 +.class public interface abstract Landroid/media/AudioParaManger$TuneListener;
 +.super Ljava/lang/Object;
@@ -63,11 +85,11 @@ index 0000000..7123cf4
 +
 +.method public abstract onTuneCtrlData([B)V
 +.end method
-diff --git a/smali_classes8/android/media/AudioParaManger.smali b/smali_classes8/android/media/AudioParaManger.smali
+diff --git a/smali_classes11/android/media/AudioParaManger.smali b/smali_classes11/android/media/AudioParaManger.smali
 new file mode 100644
-index 0000000..16fb5c3
+index 0000000..834b0a0
 --- /dev/null
-+++ b/smali_classes8/android/media/AudioParaManger.smali
++++ b/smali_classes11/android/media/AudioParaManger.smali
 @@ -0,0 +1,1656 @@
 +.class public Landroid/media/AudioParaManger;
 +.super Ljava/lang/Object;
@@ -1725,11 +1747,11 @@ index 0000000..16fb5c3
 +    :goto_30
 +    return-void
 +.end method
-diff --git a/smali_classes8/android/media/MQSUtils.smali b/smali_classes8/android/media/MQSUtils.smali
+diff --git a/smali_classes11/android/media/MQSUtils.smali b/smali_classes11/android/media/MQSUtils.smali
 new file mode 100644
-index 0000000..7069cb5
+index 0000000..9b1cac5
 --- /dev/null
-+++ b/smali_classes8/android/media/MQSUtils.smali
++++ b/smali_classes11/android/media/MQSUtils.smali
 @@ -0,0 +1,772 @@
 +.class public Landroid/media/MQSUtils;
 +.super Ljava/lang/Object;
@@ -2503,11 +2525,11 @@ index 0000000..7069cb5
 +        0x16 -> :sswitch_4f
 +    .end sparse-switch
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/AudioVendorManager.smali b/smali_classes8/android/media/audiozoomfx/AudioVendorManager.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/AudioVendorManager.smali b/smali_classes11/android/media/audiozoomfx/AudioVendorManager.smali
 new file mode 100644
 index 0000000..53198b8
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/AudioVendorManager.smali
++++ b/smali_classes11/android/media/audiozoomfx/AudioVendorManager.smali
 @@ -0,0 +1,59 @@
 +.class public interface abstract Landroid/media/audiozoomfx/AudioVendorManager;
 +.super Ljava/lang/Object;
@@ -2568,4 +2590,3 @@ index 0000000..53198b8
 +
 +.method public abstract setUserMode(Z)V
 +.end method
-

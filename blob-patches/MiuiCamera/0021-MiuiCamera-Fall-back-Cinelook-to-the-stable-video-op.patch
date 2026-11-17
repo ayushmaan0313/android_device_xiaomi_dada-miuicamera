@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:17:35 +0000
+Subject: [PATCH 25/28] MiuiCamera: Fall back Cinelook to the stable video
+ operation mode
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0004-Fallback-Cinelook-to-stable-video-operation-mode.patch) to the HyperOS 4 MiuiCamera, where the
+patched classes are G3/j, Jr/e and Jr/A.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ smali/G3/j.smali | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/smali/G3/j.smali b/smali/G3/j.smali
+index 8306596..7364ce9 100644
+--- a/smali/G3/j.smali
++++ b/smali/G3/j.smali
+@@ -596,7 +596,7 @@
+ 
+     if-eqz p1, :cond_20
+ 
+-    const p1, 0x8033
++    const p1, 0x8004
+ 
+     goto/16 :goto_4
+ 

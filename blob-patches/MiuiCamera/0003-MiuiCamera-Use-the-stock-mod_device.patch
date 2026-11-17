@@ -1,0 +1,193 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: builder <builder@localhost>
+Date: Mon, 16 Nov 2026 22:04:36 +0000
+Subject: [PATCH 03/28] MiuiCamera: Use the stock mod_device
+
+The app reads ro.product.mod_device to tell global builds from Chinese
+ones and asks for MIUI's Security Center on the latter. Use the stock
+value directly instead of setting the property system-wide.
+---
+ smali/S5/c.smali                                            | 2 ++
+ smali/com/android/camera/module/AmbilightModule.smali       | 2 ++
+ smali_classes10/Ur/b.smali                                  | 2 ++
+ smali_classes2/Mz/a.smali                                   | 2 ++
+ smali_classes3/Zf/c.smali                                   | 2 ++
+ smali_classes3/cb/d.smali                                   | 2 ++
+ smali_classes3/com/market/sdk/k$c.smali                     | 2 ++
+ smali_classes4/Ai/h.smali                                   | 2 ++
+ smali_classes4/Bg/a$c.smali                                 | 2 ++
+ smali_classes4/Tg/a$a.smali                                 | 2 ++
+ smali_classes4/com/xiaomi/cam/watermark/a.smali             | 2 ++
+ smali_classes4/hi/B.smali                                   | 2 ++
+ smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali | 2 ++
+ 13 files changed, 26 insertions(+)
+
+diff --git a/smali/S5/c.smali b/smali/S5/c.smali
+index af5fbcf..464797c 100644
+--- a/smali/S5/c.smali
++++ b/smali/S5/c.smali
+@@ -183,6 +183,8 @@
+ 
+     move-result-object v0
+ 
++    const-string v0, "dada_eea_global"
++
+     if-eqz v0, :cond_2
+ 
+     const-string v1, "_global"
+diff --git a/smali/com/android/camera/module/AmbilightModule.smali b/smali/com/android/camera/module/AmbilightModule.smali
+index 277863f..0586748 100644
+--- a/smali/com/android/camera/module/AmbilightModule.smali
++++ b/smali/com/android/camera/module/AmbilightModule.smali
+@@ -3816,6 +3816,8 @@
+ 
+     move-result-object v1
+ 
++    const-string v1, "dada_eea_global"
++
+     if-eqz v1, :cond_2
+ 
+     const-string v3, "_"
+diff --git a/smali_classes10/Ur/b.smali b/smali_classes10/Ur/b.smali
+index cd74a6a..48af4b6 100644
+--- a/smali_classes10/Ur/b.smali
++++ b/smali_classes10/Ur/b.smali
+@@ -33,6 +33,8 @@
+ 
+     move-result-object v3
+ 
++    const-string v3, "dada_eea_global"
++
+     const-string v4, "get(...)"
+ 
+     invoke-static {v3, v4}, LMw/m;->g(Ljava/lang/Object;Ljava/lang/String;)V
+diff --git a/smali_classes2/Mz/a.smali b/smali_classes2/Mz/a.smali
+index 9583797..fd32f97 100644
+--- a/smali_classes2/Mz/a.smali
++++ b/smali_classes2/Mz/a.smali
+@@ -35,6 +35,8 @@
+ 
+     move-result-object v0
+ 
++    const-string v0, "dada_eea_global"
++
+     const-string v1, "_global"
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+diff --git a/smali_classes3/Zf/c.smali b/smali_classes3/Zf/c.smali
+index 26bc7e3..d760e03 100644
+--- a/smali_classes3/Zf/c.smali
++++ b/smali_classes3/Zf/c.smali
+@@ -229,6 +229,8 @@
+ 
+     move-result-object v0
+ 
++    const-string v0, "dada_eea_global"
++
+     const-string v3, "_global"
+ 
+     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+diff --git a/smali_classes3/cb/d.smali b/smali_classes3/cb/d.smali
+index 447aac3..77bdb78 100644
+--- a/smali_classes3/cb/d.smali
++++ b/smali_classes3/cb/d.smali
+@@ -375,6 +375,8 @@
+ 
+     move-result-object v0
+ 
++    const-string v0, "dada_eea_global"
++
+     sput-object v0, Lcb/d;->w:Ljava/lang/String;
+ 
+     const-string v0, "camera.debug.theme_customize.disabled"
+diff --git a/smali_classes3/com/market/sdk/k$c.smali b/smali_classes3/com/market/sdk/k$c.smali
+index a55478b..01ce777 100644
+--- a/smali_classes3/com/market/sdk/k$c.smali
++++ b/smali_classes3/com/market/sdk/k$c.smali
+@@ -667,6 +667,8 @@
+ 
+     move-result-object v5
+ 
++    const-string v5, "dada_eea_global"
++
+     const-string v12, "_alpha"
+ 
+     invoke-virtual {v5, v12}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+diff --git a/smali_classes4/Ai/h.smali b/smali_classes4/Ai/h.smali
+index f212183..71f6680 100644
+--- a/smali_classes4/Ai/h.smali
++++ b/smali_classes4/Ai/h.smali
+@@ -250,6 +250,8 @@
+ 
+     move-result-object v0
+ 
++    const-string v0, "dada_eea_global"
++
+     invoke-static {v0, v2}, LMw/m;->g(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+     const-string v2, "_global"
+diff --git a/smali_classes4/Bg/a$c.smali b/smali_classes4/Bg/a$c.smali
+index 7874242..c264948 100644
+--- a/smali_classes4/Bg/a$c.smali
++++ b/smali_classes4/Bg/a$c.smali
+@@ -97,6 +97,8 @@
+     const-string p0, ""
+ 
+     :goto_0
++    const-string p0, "dada_eea_global"
++
+     const/4 v0, 0x0
+ 
+     const-string v1, "_global"
+diff --git a/smali_classes4/Tg/a$a.smali b/smali_classes4/Tg/a$a.smali
+index 571ab65..38063e2 100644
+--- a/smali_classes4/Tg/a$a.smali
++++ b/smali_classes4/Tg/a$a.smali
+@@ -56,6 +56,8 @@
+ 
+     move-result-object p0
+ 
++    const-string p0, "dada_eea_global"
++
+     const/4 v0, 0x0
+ 
+     const-string v1, "_global"
+diff --git a/smali_classes4/com/xiaomi/cam/watermark/a.smali b/smali_classes4/com/xiaomi/cam/watermark/a.smali
+index 0ab1f76..a725620 100644
+--- a/smali_classes4/com/xiaomi/cam/watermark/a.smali
++++ b/smali_classes4/com/xiaomi/cam/watermark/a.smali
+@@ -865,6 +865,8 @@
+ 
+     move-result-object v3
+ 
++    const-string v3, "dada_eea_global"
++
+     if-eqz v3, :cond_14
+ 
+     const-string v4, "_global"
+diff --git a/smali_classes4/hi/B.smali b/smali_classes4/hi/B.smali
+index e0ae227..42739ba 100644
+--- a/smali_classes4/hi/B.smali
++++ b/smali_classes4/hi/B.smali
+@@ -108,6 +108,8 @@
+ 
+     move-result-object v2
+ 
++    const-string v2, "dada_eea_global"
++
+     if-eqz v2, :cond_2
+ 
+     const-string v3, "_global"
+diff --git a/smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali b/smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali
+index 443b474..d852145 100644
+--- a/smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali
++++ b/smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali
+@@ -6150,6 +6150,8 @@
+ 
+     check-cast v0, Ljava/lang/String;
+ 
++    const-string v0, "dada_eea_global"
++
+     iput-object v0, p0, Lmiuix/pickerwidget/widget/NumberPicker;->T0:Ljava/lang/String;
+ 
+     :cond_0

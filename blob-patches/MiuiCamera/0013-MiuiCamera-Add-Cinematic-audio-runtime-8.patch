@@ -1,8 +1,30 @@
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudio.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudio.smali
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:13:53 +0000
+Subject: [PATCH 15/28] MiuiCamera: Add Cinematic audio runtime 8
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0017-Add-Cinematic-audio-runtime-8.patch) to the HyperOS 4 MiuiCamera.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../com/android/ozoaudio/lib/OzoAudio.smali   | 141 +++++++++
+ .../android/ozoaudio/lib/OzoAudioEffect.smali | 245 +++++++++++++++
+ .../ozoaudio/lib/OzoAudioImpl$AGCImpl.smali   | 165 ++++++++++
+ ...oAudioImpl$AudioCustomProcessingImpl.smali |  78 +++++
+ ...OzoAudioImpl$AudioNoiseReductionImpl.smali | 290 ++++++++++++++++++
+ 5 files changed, 919 insertions(+)
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudio.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioEffect.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AGCImpl.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioCustomProcessingImpl.smali
+ create mode 100644 smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioNoiseReductionImpl.smali
+
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudio.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudio.smali
 new file mode 100644
-index 0000000..bc20151
+index 0000000..3164f23
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudio.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudio.smali
 @@ -0,0 +1,141 @@
 +.class public interface abstract Lcom/android/ozoaudio/lib/OzoAudio;
 +.super Ljava/lang/Object;
@@ -145,11 +167,11 @@ index 0000000..bc20151
 +
 +.method public abstract setSessionId(I)Z
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioEffect.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioEffect.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioEffect.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioEffect.smali
 new file mode 100644
-index 0000000..017f8c7
+index 0000000..3c39b83
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioEffect.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioEffect.smali
 @@ -0,0 +1,245 @@
 +.class public Lcom/android/ozoaudio/lib/OzoAudioEffect;
 +.super Landroid/media/audiofx/AudioEffect;
@@ -396,11 +418,11 @@ index 0000000..017f8c7
 +
 +    return v1
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AGCImpl.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AGCImpl.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AGCImpl.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AGCImpl.smali
 new file mode 100644
-index 0000000..725d524
+index 0000000..a93c0eb
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AGCImpl.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AGCImpl.smali
 @@ -0,0 +1,165 @@
 +.class Lcom/android/ozoaudio/lib/OzoAudioImpl$AGCImpl;
 +.super Ljava/lang/Object;
@@ -567,11 +589,11 @@ index 0000000..725d524
 +    .line 301
 +    return v0
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioCustomProcessingImpl.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioCustomProcessingImpl.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioCustomProcessingImpl.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioCustomProcessingImpl.smali
 new file mode 100644
-index 0000000..8fe3b61
+index 0000000..5f70a60
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioCustomProcessingImpl.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioCustomProcessingImpl.smali
 @@ -0,0 +1,78 @@
 +.class Lcom/android/ozoaudio/lib/OzoAudioImpl$AudioCustomProcessingImpl;
 +.super Ljava/lang/Object;
@@ -651,11 +673,11 @@ index 0000000..8fe3b61
 +
 +    return v0
 +.end method
-diff --git a/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioNoiseReductionImpl.smali b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioNoiseReductionImpl.smali
+diff --git a/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioNoiseReductionImpl.smali b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioNoiseReductionImpl.smali
 new file mode 100644
-index 0000000..0fc14aa
+index 0000000..80c2368
 --- /dev/null
-+++ b/smali_classes8/com/android/ozoaudio/lib/OzoAudioImpl$AudioNoiseReductionImpl.smali
++++ b/smali_classes11/com/android/ozoaudio/lib/OzoAudioImpl$AudioNoiseReductionImpl.smali
 @@ -0,0 +1,290 @@
 +.class Lcom/android/ozoaudio/lib/OzoAudioImpl$AudioNoiseReductionImpl;
 +.super Ljava/lang/Object;
@@ -947,4 +969,3 @@ index 0000000..0fc14aa
 +    .line 352
 +    return v2
 +.end method
-

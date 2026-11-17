@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:13:53 +0000
+Subject: [PATCH 20/28] MiuiCamera: Provide audio latency fallback
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0022-Provide-audio-latency-fallback.patch) to the HyperOS 4 MiuiCamera.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ smali_classes11/android/media/AudioParaManger.smali | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/smali_classes11/android/media/AudioParaManger.smali b/smali_classes11/android/media/AudioParaManger.smali
+index 834b0a0..b43556a 100644
+--- a/smali_classes11/android/media/AudioParaManger.smali
++++ b/smali_classes11/android/media/AudioParaManger.smali
+@@ -658,6 +658,14 @@
+     return-object v0
+ .end method
+ 
++.method public getAudioLatency()F
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
+ .method public init(IIIDDDDDZ)Z
+     .registers 37
+     .param p1, "recType"    # I

@@ -1,8 +1,30 @@
-diff --git a/smali_classes8/android/media/audiozoomfx/AudioVendorManagerFactory.smali b/smali_classes8/android/media/audiozoomfx/AudioVendorManagerFactory.smali
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:13:53 +0000
+Subject: [PATCH 09/28] MiuiCamera: Add Cinematic audio runtime 2
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0011-Add-Cinematic-audio-runtime-2.patch) to the HyperOS 4 MiuiCamera.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../AudioVendorManagerFactory.smali           |  102 +
+ .../media/audiozoomfx/EffectUtils.smali       | 1960 +++++++++++++++++
+ ...dorManager$$ExternalSyntheticLambda0.smali |   42 +
+ ...dorManager$$ExternalSyntheticLambda1.smali |   42 +
+ .../audiozoomfx/ForteVendorManager.smali      | 1833 +++++++++++++++
+ 5 files changed, 3979 insertions(+)
+ create mode 100644 smali_classes11/android/media/audiozoomfx/AudioVendorManagerFactory.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/EffectUtils.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda0.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda1.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/ForteVendorManager.smali
+
+diff --git a/smali_classes11/android/media/audiozoomfx/AudioVendorManagerFactory.smali b/smali_classes11/android/media/audiozoomfx/AudioVendorManagerFactory.smali
 new file mode 100644
-index 0000000..fbcecc0
+index 0000000..41c9a72
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/AudioVendorManagerFactory.smali
++++ b/smali_classes11/android/media/audiozoomfx/AudioVendorManagerFactory.smali
 @@ -0,0 +1,102 @@
 +.class public Landroid/media/audiozoomfx/AudioVendorManagerFactory;
 +.super Ljava/lang/Object;
@@ -106,11 +128,11 @@ index 0000000..fbcecc0
 +        :pswitch_1c
 +    .end packed-switch
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/EffectUtils.smali b/smali_classes8/android/media/audiozoomfx/EffectUtils.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/EffectUtils.smali b/smali_classes11/android/media/audiozoomfx/EffectUtils.smali
 new file mode 100644
-index 0000000..f1d7411
+index 0000000..4394f78
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/EffectUtils.smali
++++ b/smali_classes11/android/media/audiozoomfx/EffectUtils.smali
 @@ -0,0 +1,1960 @@
 +.class public Landroid/media/audiozoomfx/EffectUtils;
 +.super Ljava/lang/Object;
@@ -2072,11 +2094,11 @@ index 0000000..f1d7411
 +    .line 262
 +    return v1
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda0.smali b/smali_classes8/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda0.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda0.smali b/smali_classes11/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda0.smali
 new file mode 100644
-index 0000000..e4b33f4
+index 0000000..636cf29
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda0.smali
++++ b/smali_classes11/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda0.smali
 @@ -0,0 +1,42 @@
 +.class public final synthetic Landroid/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda0;
 +.super Ljava/lang/Object;
@@ -2120,11 +2142,11 @@ index 0000000..e4b33f4
 +
 +    return-void
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda1.smali b/smali_classes8/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda1.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda1.smali b/smali_classes11/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda1.smali
 new file mode 100644
-index 0000000..eb594c5
+index 0000000..dee4228
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda1.smali
++++ b/smali_classes11/android/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda1.smali
 @@ -0,0 +1,42 @@
 +.class public final synthetic Landroid/media/audiozoomfx/ForteVendorManager$$ExternalSyntheticLambda1;
 +.super Ljava/lang/Object;
@@ -2168,11 +2190,11 @@ index 0000000..eb594c5
 +
 +    return-void
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/ForteVendorManager.smali b/smali_classes8/android/media/audiozoomfx/ForteVendorManager.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/ForteVendorManager.smali b/smali_classes11/android/media/audiozoomfx/ForteVendorManager.smali
 new file mode 100644
-index 0000000..7cbf459
+index 0000000..73af998
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/ForteVendorManager.smali
++++ b/smali_classes11/android/media/audiozoomfx/ForteVendorManager.smali
 @@ -0,0 +1,1833 @@
 +.class public Landroid/media/audiozoomfx/ForteVendorManager;
 +.super Ljava/lang/Object;
@@ -4007,4 +4029,3 @@ index 0000000..7cbf459
 +    .line 333
 +    return-void
 +.end method
-

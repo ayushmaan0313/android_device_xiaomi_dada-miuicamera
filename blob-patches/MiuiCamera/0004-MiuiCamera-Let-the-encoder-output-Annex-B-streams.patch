@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: builder <builder@localhost>
+Date: Mon, 16 Nov 2026 22:04:36 +0000
+Subject: [PATCH 05/28] MiuiCamera: Let the encoder output Annex-B streams
+
+The app asks Qualcomm's encoder for length-prefixed NAL units, which
+only Qualcomm's MPEG4Writer understands. AOSP's can't find the codec
+configuration in them and writes video tracks without a sample
+description. Keep the default Annex-B output, the writer adds the
+length prefixes itself.
+---
+ smali_classes10/Jr/f.smali | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/smali_classes10/Jr/f.smali b/smali_classes10/Jr/f.smali
+index a8ad4fe..49ea4fd 100644
+--- a/smali_classes10/Jr/f.smali
++++ b/smali_classes10/Jr/f.smali
+@@ -800,7 +800,7 @@
+ 
+     iget-boolean v7, v3, LJr/p;->x:Z
+ 
+-    if-eqz v7, :cond_1e
++    goto :cond_1e
+ 
+     iget v7, v3, LJr/p;->l:I
+ 

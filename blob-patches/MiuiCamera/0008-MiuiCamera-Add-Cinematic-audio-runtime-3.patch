@@ -1,8 +1,30 @@
-diff --git a/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda0.smali b/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda0.smali
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:13:53 +0000
+Subject: [PATCH 10/28] MiuiCamera: Add Cinematic audio runtime 3
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0012-Add-Cinematic-audio-runtime-3.patch) to the HyperOS 4 MiuiCamera.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ ...dorManager$$ExternalSyntheticLambda0.smali |   42 +
+ ...dorManager$$ExternalSyntheticLambda1.smali |   42 +
+ .../audiozoomfx/LvacfsVendorManager.smali     | 2096 +++++++++++++++++
+ ...dorManager$$ExternalSyntheticLambda0.smali |   36 +
+ ...dorManager$$ExternalSyntheticLambda1.smali |   36 +
+ 5 files changed, 2252 insertions(+)
+ create mode 100644 smali_classes11/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda0.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda1.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/LvacfsVendorManager.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda0.smali
+ create mode 100644 smali_classes11/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda1.smali
+
+diff --git a/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda0.smali b/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda0.smali
 new file mode 100644
-index 0000000..2740b5c
+index 0000000..f06a1ae
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda0.smali
++++ b/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda0.smali
 @@ -0,0 +1,42 @@
 +.class public final synthetic Landroid/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda0;
 +.super Ljava/lang/Object;
@@ -46,11 +68,11 @@ index 0000000..2740b5c
 +
 +    return-void
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda1.smali b/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda1.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda1.smali b/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda1.smali
 new file mode 100644
-index 0000000..b9c1237
+index 0000000..fe6fbe0
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda1.smali
++++ b/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda1.smali
 @@ -0,0 +1,42 @@
 +.class public final synthetic Landroid/media/audiozoomfx/LvacfsVendorManager$$ExternalSyntheticLambda1;
 +.super Ljava/lang/Object;
@@ -94,11 +116,11 @@ index 0000000..b9c1237
 +
 +    return-void
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager.smali b/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager.smali b/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager.smali
 new file mode 100644
-index 0000000..dd9a0f6
+index 0000000..3af8541
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/LvacfsVendorManager.smali
++++ b/smali_classes11/android/media/audiozoomfx/LvacfsVendorManager.smali
 @@ -0,0 +1,2096 @@
 +.class public Landroid/media/audiozoomfx/LvacfsVendorManager;
 +.super Ljava/lang/Object;
@@ -2196,11 +2218,11 @@ index 0000000..dd9a0f6
 +    .line 388
 +    return-void
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda0.smali b/smali_classes8/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda0.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda0.smali b/smali_classes11/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda0.smali
 new file mode 100644
-index 0000000..94a32b0
+index 0000000..d7c91a1
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda0.smali
++++ b/smali_classes11/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda0.smali
 @@ -0,0 +1,36 @@
 +.class public final synthetic Landroid/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda0;
 +.super Ljava/lang/Object;
@@ -2238,11 +2260,11 @@ index 0000000..94a32b0
 +
 +    return-void
 +.end method
-diff --git a/smali_classes8/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda1.smali b/smali_classes8/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda1.smali
+diff --git a/smali_classes11/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda1.smali b/smali_classes11/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda1.smali
 new file mode 100644
-index 0000000..e978c08
+index 0000000..4aeb666
 --- /dev/null
-+++ b/smali_classes8/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda1.smali
++++ b/smali_classes11/android/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda1.smali
 @@ -0,0 +1,36 @@
 +.class public final synthetic Landroid/media/audiozoomfx/MiVendorManager$$ExternalSyntheticLambda1;
 +.super Ljava/lang/Object;
@@ -2280,4 +2302,3 @@ index 0000000..e978c08
 +
 +    return-void
 +.end method
-

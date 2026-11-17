@@ -1,7 +1,22 @@
-diff --git a/smali_classes8/android/media/MiuiXlog.smali b/smali_classes8/android/media/MiuiXlog.smali
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: turbo-boo <59400127+turbo-boo@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 15:13:53 +0000
+Subject: [PATCH 18/28] MiuiCamera: Add MiuiXlog runtime
+
+Ported from turbo-boo/android_device_xiaomi_dada-miuicamera
+(0020-Add-MiuiXlog-runtime.patch) to the HyperOS 4 MiuiCamera.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ smali_classes11/android/media/MiuiXlog.smali | 266 +++++++++++++++++++
+ 1 file changed, 266 insertions(+)
+ create mode 100644 smali_classes11/android/media/MiuiXlog.smali
+
+diff --git a/smali_classes11/android/media/MiuiXlog.smali b/smali_classes11/android/media/MiuiXlog.smali
 new file mode 100644
+index 0000000..9552567
 --- /dev/null
-+++ b/smali_classes8/android/media/MiuiXlog.smali
++++ b/smali_classes11/android/media/MiuiXlog.smali
 @@ -0,0 +1,266 @@
 +.class public Landroid/media/MiuiXlog;
 +.super Ljava/lang/Object;
