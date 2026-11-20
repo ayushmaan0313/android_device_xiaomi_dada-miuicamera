@@ -5,3 +5,7 @@ system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jn
 system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so|0f7946b2d10ff7aa6693943a51a406804bb9c0c4|48bc8131b0d5e613c20504dbed1814043d4b4cb2
 system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so|a3309b34505ea7eb72738efc409e11c88e95db1c|6b45971112d720aeb777523397a5ca492ac2b107
 system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so:system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so|83eb86ef290fab40aaabb509819fb1b607699a80
+
+# MIUI Gallery (HyperOS OS4.0.7.0, 5.4.3.6 global) and its HyperGallery plugin
+product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk
+product/app/HyperGalleryPluginGlobal/HyperGalleryPluginGlobal.apk
