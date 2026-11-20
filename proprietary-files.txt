@@ -1,6 +1,6 @@
-# All unpinned blobs below are extracted from dada OS3.0.6.0.WOCMIXM
+# Pinned to dada HyperOS OS4.0.7.0 (EEA): MiuiCamera 6.7.000480.0
 
-product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Camera2|5069a8a70b14e1ecd6679343bbc2985e48d6a918|612aa2d7a14d2176bacd1d60313b49b50d75b8b0
+product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture|5069a8a70b14e1ecd6679343bbc2985e48d6a918|612aa2d7a14d2176bacd1d60313b49b50d75b8b0
 system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so|5e9dc8eb6cd38364d0771f36b69acc483182550f|2c047526733b8ceeacfbbf35db060e771995a22e
 system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so|0f7946b2d10ff7aa6693943a51a406804bb9c0c4|48bc8131b0d5e613c20504dbed1814043d4b4cb2
 system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so|a3309b34505ea7eb72738efc409e11c88e95db1c|6b45971112d720aeb777523397a5ca492ac2b107
