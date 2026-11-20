@@ -11,3 +11,6 @@ ro.miui.notch=1
 ro.miui.region=JP
 ro.miui.ui.version.name=V816
 ro.miui.ui.version.code=816
+
+# QuickCamera (stock odm value; set by the working LineageOS 24 dada tree too)
+persist.sys.miui.camera.quickcamera.supported=true
